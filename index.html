@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GreenBite - A Food Waste Reduction Platform</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  
+  <script src="https://smtpjs.com/v3/smtp.js"></script> <!-- Email library -->
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f0f8f4;
+    }
+
+    header {
+      background-color: #2e7d32;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .hero {
+      background-color: #e8f5e9;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .btn {
+      background-color: #43a047;
+      color: white;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    .section {
+      padding: 30px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .food-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .food-item {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      width: calc(33% - 20px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .progress-container {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 30px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    progress {
+      width: 100%;
+      height: 20px;
+    }
+
+    #liveMap {
+      height: 400px;
+      background: #ccc;
+      margin-top: 10px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .food-container {
+        flex-direction: column;
+      }
+
+      .food-item {
+        width: 100%;
+      }
+
+      nav ul {
+        flex-direction: column;
+      }
+    }
+  </style>
+   <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      background: #f7f9f7;
+    }
+    h2, h3 {
+      color: #2e7d32;
+    }
+    #qrcode {
+      margin: 1rem 0;
+    }
+    button {
+      padding: 10px 15px;
+      background-color: #43a047;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #2e7d32;
+    }
+    #reader {
+      width: 300px;
+      margin-top: 20px;
+    }
+    .section {
+      margin-bottom: 3rem;
+      padding: 1.5rem;
+      border: 1px solid #c8e6c9;
+      border-radius: 8px;
+      background: white;
+    }
+  </style>
+  
+</head>
+<body>
+      
+  <header>
+    <h1>GreenBite - A Food Waste Reduction Platform</h1>
+    <body>
+      <!-- Sticky Navbar -->
+      <nav id="navbar">
+        <ul>
+          <li><a href="index (1).html" class="nav-link active">Home</a></li>
+          <li><a href="donate.html" class="nav-link">Donate</a></li>
+          <li><a href="receive.html" class="nav-link">Receive</a></li>
+          <li><a href="volunteer.html" class="nav-link">Volunteer</a></li>
+          <li><a href="#map" class="nav-link">Live Map</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      
+    
+  </header>
+
+  <section id="home" class="hero">
+    <h2>Reduce Food Waste, Help Those in Need</h2>
+    <p>Connecting donors with recipients through a smart food reallocation system.</p>
+    <a href="donate.html" target="_blank" class="btn">Get Started</a>
+  </section>
+
+  <section class="section search-section">
+    <h2>Find Donations Near You</h2>
+    <input type="text" id="searchBox" placeholder="Search by location or food type..." onkeyup="filterDonations()" style="width: 100%; padding: 10px;">
+  </section>
+
+  <section class="section food-list">
+    <h2>Available Food Donations</h2>
+    <div class="food-container" id="foodContainer">
+      <div class="food-item">
+        <h3>Fresh Vegetables</h3>
+        <p><strong>Donor:</strong> Local Market</p>
+        <p><strong>Quantity:</strong> 10kg</p>
+        <p><strong>Location:</strong> Sathyamangalam</p>
+        <p><strong>Expires in:</strong> <span class="countdown" data-expiry="2025-02-22"></span></p>
+      </div>
+      <div class="food-item">
+        <img src="" alt="Fresh Bread" />
+        <h3>Bread & Bakery</h3>
+        <p><strong>Donor:</strong> Bakery Shop</p>
+        <p><strong>Quantity:</strong> 20 Loaves</p>
+        <p><strong>Location:</strong> Gobichettipalayam</p>
+        <p><strong>Expires in:</strong> <span class="countdown" data-expiry="2025-02-20"></span></p>
+      </div>
+      <div class="food-item">
+        <h3>Cooked Meals</h3>
+        <p><strong>Donor:</strong> Restaurant ABC</p>
+        <p><strong>Quantity:</strong> 30 Meal Packs</p>
+        <p><strong>Location:</strong> Coimbatore</p>
+        <p><strong>Expires in:</strong> <span class="countdown" data-expiry="2025-02-18"></span></p>
+      </div>
+      <div class="food-item">
+        <img src="" alt="Vegetable Pack" />
+        <h3>Fresh Vegetables</h3>
+        <p><strong>Donor:</strong> Local Farmer's Market</p>
+        <p><strong>Quantity:</strong> 15 Packs</p>
+        <p><strong>Location:</strong> Erode</p>
+        <p><strong>Expires in:</strong> <span class="countdown" data-expiry="2025-04-10"></span></p>
+      </div>
+      
+      <div class="food-item">
+        <img src="" alt="Rice Bags" />
+        <h3>Rice Bags</h3>
+        <p><strong>Donor:</strong> Grain Traders</p>
+        <p><strong>Quantity:</strong> 10 Bags (5kg each)</p>
+        <p><strong>Location:</strong> Coimbatore</p>
+        <p><strong>Expires in:</strong> <span class="countdown" data-expiry="2025-05-01"></span></p>
+      </div>
+      
+      <div class="food-item">
+        <img src="" alt="Milk Packets" />
+        <h3>Milk Packets</h3>
+        <p><strong>Donor:</strong> Dairy Fresh Ltd.</p>
+        <p><strong>Quantity:</strong> 30 Packets (500ml)</p>
+        <p><strong>Location:</strong> Tirupur</p>
+        <p><strong>Expires in:</strong> <span class="countdown" data-expiry="2025-04-08"></span></p>
+      </div>
+      
+      <div class="food-item">
+        <img src="" alt="Fruit Basket" />
+        <h3>Fruit Baskets</h3>
+        <p><strong>Donor:</strong> Organic Farm</p>
+        <p><strong>Quantity:</strong> 12 Baskets</p>
+        <p><strong>Location:</strong> Bhavani</p>
+        <p><strong>Expires in:</strong> <span class="countdown" data-expiry="2025-04-09"></span></p>
+      </div>
+      
+      <div class="food-item">
+        <img src="" alt="Snacks" />
+        <h3>Healthy Snacks</h3>
+        <p><strong>Donor:</strong> School Group</p>
+        <p><strong>Quantity:</strong> 50 Packs</p>
+        <p><strong>Location:</strong> Sathyamangalam</p>
+        <p><strong>Expires in:</strong> <span class="countdown" data-expiry="2025-04-15"></span></p>
+      </div>
+      
+      <div class="food-item">
+        <img src="" alt="Canned Food" />
+        <h3>Canned Food</h3>
+        <p><strong>Donor:</strong> SuperMart</p>
+        <p><strong>Quantity:</strong> 25 Cans</p>
+        <p><strong>Location:</strong> Perundurai</p>
+        <p><strong>Expires in:</strong> <span class="countdown" data-expiry="2025-08-30"></span></p>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="section progress-container">
+    <h4>Your Donation Impact</h4>
+    <progress value="35" max="100"></progress>
+    <p>You've completed 35% towards your next badge!</p>
+  </section>
+
+  <section class="section map-section">
+    <h2>Live Donation Map</h2>
+    <div id="liveMap"></div>
+  </section>
+  <div class="section">
+    <h3>1. Generate QR Code (After Donation)</h3>
+    <button onclick="generateQRCode()">Generate QR</button>
+    <div id="qrcode"></div>
+    <button id="downloadQR">Download QR Code</button>
+  </div>
+  <section class="section chatbot">
+    <h2>Ask Our Chatbot</h2>
+  </section>
+  
+  <!-- QR Scanner Section -->
+  <div class="section">
+    <h3>2. Scan QR Code at Pickup</h3>
+    <div id="reader"></div>
+    <p id="scan-result"></p>
+  </div>
+  <footer style="text-align:center; padding: 20px; background-color:#2e7d32; color:white;">
+    <p>&copy; 2025 GreenBite. All rights reserved.</p>
+    <section class="testimonials">
+        <h2>User Stories</h2>
+        <blockquote>"GreenBite helped us donate leftover food from events – it’s seamless!" – Local Caterer</blockquote>
+        <blockquote>"As a student volunteer, I now know how to contribute to society." – Sahana, BIT</blockquote>
+    </section>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+
+
+  <script>
+    // Search Filtering
+    function filterDonations() {
+      const input = document.getElementById("searchBox").value.toLowerCase();
+      const items = document.querySelectorAll(".food-item");
+      items.forEach(item => {
+        item.style.display = item.innerText.toLowerCase().includes(input) ? "block" : "none";
+      });
+    }
+
+    // Countdown Expiry Timer
+    document.querySelectorAll(".countdown").forEach(el => {
+      const expiry = new Date(el.getAttribute("data-expiry"));
+      const now = new Date();
+      const diff = Math.floor((expiry - now) / (1000 * 60 * 60 * 24));
+      el.innerText = diff > 0 ? `${diff} day(s)` : "Expired";
+    });
+
+    // Leaflet Map
+    var map = L.map('liveMap').setView([11.41, 77.22], 8);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+// Existing markers
+L.marker([11.5, 77.22]).addTo(map).bindPopup("Fresh Vegetables - Sathyamangalam");
+L.marker([11.46, 77.43]).addTo(map).bindPopup("Bread & Bakery - Gobichettipalayam");
+L.marker([11.01, 76.96]).addTo(map).bindPopup("Cooked Meals - Coimbatore");
+
+// New food donation markers
+L.marker([11.34, 77.72]).addTo(map).bindPopup("Rice Bags - Erode");
+L.marker([11.14, 77.33]).addTo(map).bindPopup("Milk Packets - Tirupur");
+L.marker([11.44, 77.68]).addTo(map).bindPopup("Fruit Baskets - Bhavani");
+L.marker([11.50, 77.28]).addTo(map).bindPopup("Healthy Snacks - Sathyamangalam");
+L.marker([11.28, 77.59]).addTo(map).bindPopup("Canned Food - Perundurai");
+
+    // Trigger email on donation submit (Example usage)
+    function sendDonationEmail() {
+      Email.send({
+        SecureToken: "YOUR_SMTPJS_TOKEN",
+        To: "recipient@ngo.org",
+        From: "greenbite@platform.com",
+        Subject: "New Donation Available",
+        Body: "Fresh Vegetables available for pickup at Sathyamangalam."
+      }).then(message => alert("Email notification sent: " + message));
+    }
+
+    // Simulate donation trigger (optional)
+    // sendDonationEmail();
+  </script>
+  <script>
+    // Donation info for QR
+    const donationData = {
+      donor: "Shivani",
+      item: "Fresh Vegetables",
+      location: "Sathyamangalam",
+      donationId: "DON12345"
+    };
+
+    // Generate QR code
+    function generateQRCode() {
+      const qrContainer = document.getElementById("qrcode");
+      qrContainer.innerHTML = ""; // Clear before generating
+      const text = JSON.stringify(donationData);
+      QRCode.toCanvas(qrContainer, text, function (error) {
+        if (error) console.error(error);
+        console.log("QR Code generated!");
+      });
+    }
+
+    // Download QR
+    document.getElementById("downloadQR").addEventListener("click", function () {
+      const canvas = document.querySelector("#qrcode canvas");
+      if (canvas) {
+        const link = document.createElement("a");
+        link.href = canvas.toDataURL("image/png");
+        link.download = "greenbite-qr.png";
+        link.click();
+      } else {
+        alert("Please generate the QR Code first.");
+      }
+    });
+
+    // Scan QR
+    const html5QrCode = new Html5Qrcode("reader");
+    function onScanSuccess(decodedText, decodedResult) {
+      document.getElementById("scan-result").innerText =
+        `✅ Pickup Validated! Info: ${decodedText}`;
+      html5QrCode.stop(); // Stop after first valid scan
+    }
+    function onScanError(errorMessage) {
+      // Ignore errors for now
+    }
+
+    html5QrCode.start(
+      { facingMode: "environment" },
+      {
+        fps: 10,
+        qrbox: 250,
+      },
+      onScanSuccess,
+      onScanError
+    );
+  </script>
+<script>
+    const countdowns = document.querySelectorAll('.countdown');
+    countdowns.forEach(span => {
+      const expiry = new Date(span.getAttribute('data-expiry'));
+      const now = new Date();
+      const diffTime = expiry - now;
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      span.textContent = diffDays > 0 ? `${diffDays} day(s)` : 'Expired';
+    });
+  </script>
+  
+  <script>
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll("#navbar .nav-link");
+  
+    window.addEventListener("scroll", () => {
+      let current = "";
+  
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= sectionTop - 60) {
+          current = section.getAttribute("id");
+        }
+      });
+  
+      navLinks.forEach((link) => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+  <!-- In <head> -->
+<script src="https://unpkg.com/scrollreveal"></script>
+
+<!-- Before </body> -->
+<script>
+  ScrollReveal().reveal('.chatbot-container', {
+    origin: 'bottom',
+    distance: '50px',
+    duration: 800,
+    delay: 200,
+    easing: 'ease-in-out',
+    reset: false
+  });
+</script>
+<!-- Dialogflow Messenger Integration -->
+<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+
+<df-messenger
+  intent="WELCOME"
+  chat-title="Greenie"
+  agent-id="5989bb494-0bcd-4ed2-b18d-4d9a58822306"
+  language-code="en"
+></df-messenger>
+
+  
+  
+</body>
+</html>
+   

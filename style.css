@@ -1,0 +1,442 @@
+/* General Styling */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+/* Header */
+header {
+    background: linear-gradient(90deg, #2c3e50, #34495e);
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 20px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #f1c40f;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    background: linear-gradient(90deg, #27ae60, #2ecc71);
+    color: white;
+    padding: 60px 20px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 0 0 50px 50px;
+}
+
+.hero h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+.hero .btn {
+    background: white;
+    color: #27ae60;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 15px;
+    transition: all 0.3s ease-in-out;
+}
+
+.hero .btn:hover {
+    background: #f1c40f;
+    color: #333;
+    transform: scale(1.1);
+}
+
+/* Food List */
+.food-list {
+    text-align: center;
+    padding: 40px;
+}
+
+.food-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.food-item {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.food-item:hover {
+    transform: translateY(-5px);
+}
+
+.food-item h3 {
+    margin-top: 0;
+    color: #27ae60;
+    font-size: 22px;
+}
+
+.food-item p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Form Sections */
+.form-section {
+    text-align: center;
+    padding: 40px;
+    background: white;
+    margin: 30px auto;
+    width: 50%;
+    border-radius: 15px;
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-section h2 {
+    font-size: 26px;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+label {
+    font-weight: bold;
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+input {
+    width: 80%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+input:focus {
+    border-color: #27ae60;
+    outline: none;
+}
+
+/* Buttons */
+.btn {
+    background: #27ae60;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    background: #219150;
+    transform: scale(1.1);
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Live Map Section */
+#map-section {
+    text-align: center;
+    padding: 40px;
+    background: #eafaf1;
+    margin: 30px auto;
+    width: 80%;
+    border-radius: 15px;
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+#map {
+    width: 100%;
+    height: 400px;
+    border-radius: 10px;
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Chatbot Section */
+#chatbot-section {
+    text-align: center;
+    padding: 40px;
+    background: #f4f4f4;
+    margin: 30px auto;
+    width: 50%;
+    border-radius: 15px;
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+#chatbot iframe {
+    width: 100%;
+    height: 400px;
+    border-radius: 10px;
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Gamification Section */
+#gamification {
+    text-align: center;
+    padding: 40px;
+    background: #fff9e6;
+    margin: 30px auto;
+    width: 50%;
+    border-radius: 15px;
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.1);
+}
+/* Receive Section */
+#receive-section {
+    text-align: center;
+    padding: 40px;
+    background: #f0f8ff;
+    margin: 30px auto;
+    width: 50%;
+    border-radius: 15px;
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+#receive-section h2 {
+    color: #2980b9;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+#receive-section form label {
+    font-weight: bold;
+    font-size: 16px;
+    display: block;
+    margin-top: 15px;
+}
+
+#receive-section input,
+#receive-section textarea,
+#receive-section select {
+    width: 80%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+#receive-section input:focus,
+#receive-section textarea:focus,
+#receive-section select:focus {
+    border-color: #2980b9;
+    outline: none;
+}
+
+/* Volunteer Section */
+#volunteer-section {
+    text-align: center;
+    padding: 40px;
+    background: #e8f5e9;
+    margin: 30px auto;
+    width: 50%;
+    border-radius: 15px;
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+#volunteer-section h2 {
+    color: #27ae60;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+#volunteer-section form label {
+    font-weight: bold;
+    font-size: 16px;
+    display: block;
+    margin-top: 15px;
+}
+
+#volunteer-section input,
+#volunteer-section textarea,
+#volunteer-section select {
+    width: 80%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+#volunteer-section input:focus,
+#volunteer-section textarea:focus,
+#volunteer-section select:focus {
+    border-color: #27ae60;
+    outline: none;
+}
+
+/* Responsive for Receive and Volunteer */
+@media screen and (max-width: 768px) {
+    #receive-section,
+    #volunteer-section {
+        width: 90%;
+    }
+}
+/* Sticky Navbar */
+#navbar {
+    position: sticky;
+    top: 0;
+    background: #1e3932;
+    z-index: 1000;
+    padding: 10px 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  
+  #navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+  }
+  
+  #navbar a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: background 0.3s;
+  }
+  
+  #navbar a:hover,
+  #navbar a.active {
+    background: #34a853;
+    color: white;
+  }
+  
+.leaderboard {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.leaderboard h3 {
+    color: #e67e22;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.leaderboard ul {
+    list-style: none;
+    padding: 0;
+}
+
+.leaderboard ul li {
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.leaderboard ul li:last-child {
+    border-bottom: none;
+}
+
+.leaderboard ul li strong {
+    color: #2c3e50;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .form-section,
+    #map-section,
+    #chatbot-section,
+    #gamification {
+        width: 90%;
+    }
+
+    nav ul li {
+        display: block;
+        margin: 10px 0;
+    }
+
+    .food-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+}
+
+.section.chatbot {
+    padding: 40px 20px;
+    background: #f9f9f9;
+  }
+  
+  .chatbot-container {
+    max-width: 800px;
+    height: 450px;
+    margin: 0 auto;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+  
+  .chatbot-container:hover {
+    transform: scale(1.01);
+  }
+  df-messenger { z-index: 9999; }
+/* Footer */
+footer {
+    text-align: center;
+    background: linear-gradient(90deg, #2c3e50, #34495e);
+    color: white;
+    padding: 15px;
+    margin-top: 40px;
+    font-size: 14px;
+}

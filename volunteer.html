@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Volunteer Registration - GreenBite</title>
+  <script src="https://smtpjs.com/v3/smtp.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      margin-top: 40px;
+      color: #27ae60;
+      font-size: 32px;
+    }
+
+    form {
+      background: #fff;
+      width: 50%;
+      margin: 30px auto;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      font-size: 16px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+    }
+
+    input:focus, select:focus {
+      border-color: #27ae60;
+      outline: none;
+    }
+
+    button {
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 50px;
+      margin-top: 20px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #219150;
+      transform: scale(1.05);
+    }
+
+    #qrcode {
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      form {
+        width: 90%;
+        padding: 25px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Volunteer with GreenBite</h1>
+  <form id="volunteerForm">
+    <label>Name: <input type="text" name="name" required /></label>
+    <label>Email: <input type="email" name="email" required /></label>
+    <label>Phone Number: <input type="text" name="phone" required /></label>
+    <label>Location: <input type="text" name="location" required /></label>
+    <label>Available Days: <input type="text" name="days" required /></label>
+    <label>Preferred Role:
+      <select name="role" required>
+        <option value="Pickup">Pickup</option>
+        <option value="Delivery">Delivery</option>
+        <option value="Coordination">Coordination</option>
+      </select>
+    </label>
+    <button type="submit">Join as Volunteer</button>
+  </form>
+
+  <div id="qrcode"></div>
+
+  <script>
+    document.getElementById('volunteerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const info = `Name: ${form.name.value}\nEmail: ${form.email.value}\nPhone: ${form.phone.value}\nLocation: ${form.location.value}\nDays: ${form.days.value}\nRole: ${form.role.value}`;
+
+      new QRCode(document.getElementById("qrcode"), {
+        text: info,
+        width: 200,
+        height: 200
+      });
+
+      Email.send({
+        SecureToken: "YOUR_SMTPJS_TOKEN",
+        To: "greenbite@platform.com",
+        From: "greenbite@platform.com",
+        Subject: "New Volunteer Registration",
+        Body: info
+      }).then(msg => alert("Thank you for joining us!"));
+    });
+  </script>
+
+</body>
+</html>

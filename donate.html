@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate - GreenBite</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://smtpjs.com/v3/smtp.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8f4;
+      padding: 20px;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+label input {
+  flex: 1;
+  margin-left: 20px;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 20px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    .btn {
+      background-color: #43a047;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #qrOutput {
+      text-align: center;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 style="text-align:center">Submit a Donation</h2>
+
+  <form id="donationForm">
+    <label>Donor Name:
+      <input type="text" id="donorName" required>
+    </label>
+    <label>Donation Type:
+      <input type="text" id="donationType" required>
+    </label>
+    <label>Quantity:
+      <input type="text" id="quantity" required>
+    </label>
+    <label>Pickup Location:
+      <input type="text" id="pickupLocation" required>
+    </label>
+    <label>Pickup Date:
+      <input type="date" id="pickupDate" required>
+    </label>
+    <button type="submit" class="btn">Generate QR & Submit</button>
+  </form>
+
+  <div id="qrOutput">
+    <h3>QR Code for Pickup</h3>
+    <div id="donationQR"></div>
+  </div>
+
+  <script>
+    document.getElementById("donationForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const donor = document.getElementById("donorName").value;
+      const type = document.getElementById("donationType").value;
+      const qty = document.getElementById("quantity").value;
+      const location = document.getElementById("pickupLocation").value;
+      const date = document.getElementById("pickupDate").value;
+
+      const info = `Donor: ${donor}\nType: ${type}\nQuantity: ${qty}\nPickup: ${location}\nDate: ${date}`;
+
+      document.getElementById("donationQR").innerHTML = ""; // clear previous QR
+      new QRCode(document.getElementById("donationQR"), {
+        text: info,
+        width: 200,
+        height: 200,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      // Optional: Send email notification
+      Email.send({
+        SecureToken: "YOUR_SMTPJS_TOKEN",
+        To: "recipient@ngo.org",
+        From: "greenbite@platform.com",
+        Subject: "New Donation from " + donor,
+        Body: info.replace(/\n/g, "<br>")
+      }).then(message => alert("Donation submitted and QR generated!"));
+    });
+  </script>
+
+</body>
+</html>
